@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+public/clips/*.mp4
+explorer/ratings.sqlite*
+explorer/chaos/*.mp4
+explorer/archive/
+.playwright-mcp/
+__pycache__/
+.claude/
+explorer/kq45-chaos.zip

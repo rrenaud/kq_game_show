@@ -1,0 +1,10 @@
+name = "kq-show"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+[assets]
+directory = "./public"
+[[d1_databases]]
+binding = "DB"
+database_name = "kq-show"
+database_id = "d6373c28-8b1a-4de9-9f7e-b3fa99967219"

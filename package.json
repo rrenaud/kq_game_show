@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"dev":"wrangler dev","setup":"wrangler d1 execute kq-show --local --file=schema.sql","explore":"node explorer/server.js"},"devDependencies":{"prettier":"^3.10.3","wrangler":"^4.40.0"}}

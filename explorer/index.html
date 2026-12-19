@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>KQuity · Candidate explorer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #10121a;
+      color: #eef0fa;
+      font: 15px system-ui;
+      max-width: 1530px;
+      margin: auto;
+      padding: 2vw;
+    }
+    h1 {
+      letter-spacing: -0.045em;
+      font-size: clamp(30px, 4vw, 52px);
+      margin: 10px 0;
+    }
+    b,
+    small,
+    th {
+      font: 600 13px monospace;
+      color: #b5bfd7;
+    }
+    b {
+      color: #ffce65;
+    }
+    p {
+      color: #bac4da;
+      line-height: 1.5;
+    }
+    nav,
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+    }
+    button,
+    select,
+    label.file,
+    input {
+      font: inherit;
+      background: #292f43;
+      color: white;
+      padding: 9px;
+      border: 1px solid #404866;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button:hover,
+    label.file:hover,
+    tr:hover {
+      background: #313b54;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    input[type="number"] {
+      width: 90px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 434px minmax(0, 1fr);
+      gap: 20px;
+      margin: 20px 0;
+    }
+    article,
+    section {
+      border-radius: 14px;
+      background: #191e2c;
+      border: 1px solid #30384c;
+      min-width: 0;
+    }
+    article {
+      padding: 18px;
+    }
+    section {
+      overflow: auto;
+      max-height: 78vh;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font: 13px monospace;
+      white-space: nowrap;
+    }
+    th,
+    td {
+      padding: 13px 3px;
+      border-bottom: 1px solid #30384c;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #22293b;
+    }
+    tr {
+      cursor: pointer;
+    }
+    tr.active {
+      background: #36435d;
+      box-shadow: inset 4px 0 #ffce65;
+    }
+    h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+    #media {
+      aspect-ratio: 16/9;
+      background: #0d1019;
+      display: grid;
+      place-items: center;
+      margin: 14px 0;
+      text-align: center;
+    }
+    video,
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      min-width: 0;
+    }
+    #bars div {
+      display: grid;
+      grid-template-columns: 95px 1fr 66px;
+      align-items: center;
+      margin: 12px 0;
+      font: 13px monospace;
+    }
+    i {
+      height: 16px;
+      position: relative;
+      background: linear-gradient(
+        90deg,
+        #222a3e 49.7%,
+        #798199 50%,
+        #222a3e 50.3%
+      );
+    }
+    em {
+      position: absolute;
+      height: 100%;
+    }
+    #bars span {
+      text-align: right;
+    }
+    footer {
+      margin-top: 16px;
+    }
+    #status {
+      color: #ffd27a;
+    }
+    label.file:focus-within {
+      outline: 2px solid white;
+    }
+    .file input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    @media (max-width: 1020px) {
+      main {
+        display: flex;
+        flex-direction: column;
+      }
+      section {
+        max-height: 36vh;
+      }
+      td,
+      th {
+        padding: 10px 6px;
+      }
+    }
+    #rating {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin: 10px 0;
+    }
+    #rating button {
+      padding: 3px 6px;
+    }
+    #rating .star {
+      background: none;
+      border: 0;
+      font-size: 24px;
+      color: #838ca5;
+    }
+    #rating .lit {
+      color: #ffce65;
+    }
+    #rating small {
+      margin-left: 6px;
+    }
+  </style>
+  <b>KQUITY / CLIP SELECTION</b>
+  <header>
+    <h1>Candidate explorer</h1>
+    <nav>
+      <label class="file"
+        >Load chapters<input type="file" id="file" accept=".json,.gz" /></label
+      ><label class="file"
+        >Attach video<input type="file" id="local" accept="video/*" /></label
+      ><button id="export" disabled>Export picks (0)</button>
+    </nav>
+  </header>
+  <nav>
+    <select id="model" aria-label="Model"></select
+    ><select id="mode" aria-label="Grouping">
+      <option>Best per game</option>
+      <option>All events</option>
+      <option>Saved picks</option>
+      <option>Rated · highest first</option></select
+    ><select id="sort" aria-label="Rank by">
+      <option value="chaos">Chaos first</option>
+      <option value="classic">Story &amp; cancellation</option></select
+    ><select id="story" aria-label="Story priority">
+      <option value="prefer">Prioritize highlights &amp; upsets</option>
+      <option value="upset">Underdog won set</option>
+      <option value="peak">Career-best finishes</option>
+      <option value="clip">Before archived clips</option>
+      <option value="off">No story priority</option></select
+    ><select id="sets" aria-label="Set results">
+      <option>Both teams won a game</option>
+      <option>All sets</option></select
+    ><select id="famine" aria-label="Famine sampling">
+      <option value="prefer">Prefer famine</option>
+      <option value="only">Famine only</option>
+      <option value="off">No famine preference</option></select
+    ><select id="queens" aria-label="Queen respawn filter">
+      <option>Skip queen respawns</option>
+      <option>Include queen respawns</option></select
+    ><select id="timing" aria-label="Game time">
+      <option value="30">30 seconds onward</option>
+      <option value="half">Second half</option>
+      <option value="either">
+        30 seconds or halfway, whichever comes first
+      </option>
+      <option value="all">Any game time</option></select
+    ><label
+      >Min. time left
+      <input id="remaining" type="number" min="0" value="10" /> s</label
+    ><select id="map" aria-label="Map"></select
+    ><label
+      >Lead-in
+      <input id="lead" type="number" min="1" max="120" value="4" /> s</label
+    ><label
+      >Video offset
+      <input type="number" id="offset" step=".1" value="0" /> s</label
+    >
+  </nav>
+  <p id="status" role="status">Loading sample…</p>
+  <main>
+    <section>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Game</th>
+            <th>Map</th>
+            <th>Video time</th>
+            <th>Gold</th>
+            <th id="cancel">Cancel ↓</th>
+            <th>Rating</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <article id="detail"></article>
+  </main>
+  <p>
+    Chaos counts the smaller of total upward and downward moves in the lead-in,
+    in percentage points, weighted by 4p(1−p) to favor close calls. Chaos first
+    overrides story and famine ordering but keeps explicit filters. For
+    career-best games the default picks odds closest to even and jumps to the
+    finish for bonus footage. Career-best finishes mode allows a freeze 3–7
+    seconds before a career-best finish or up to 4 seconds before an archived
+    clip, even inside the minimum time left. Upsets use game-one TrueSkill odds.
+    In Best per game, Prefer famine lists the strongest eligible famine state
+    from each qualifying game first. F marks zero berries available. Other games
+    still use maximum cancellation. Cancellation = sum of absolute group logits
+    − absolute sum of group logits. Larger scores mean stronger opposing
+    advantages. The five bars omit map and berries remaining. Gold odds use the
+    full model. Results stay hidden.
+  </p>
+  <script type="module">
+    import { rank, groups, storyOrder } from "./rank.js";
+    const $ = (id) => document.getElementById(id),
+      body = document.querySelector("tbody");
+    let data,
+      rows = [],
+      visible = [],
+      selected,
+      saved = new Set(),
+      source = "",
+      url = "",
+      attached,
+      limit = 100;
+    const time = (t) =>
+      new Date(Math.round(t * 1000)).toISOString().slice(11, 22);
+    const key = (r) => [r.video, r.game, r.t].join("/");
+    const ratings = new Map();
+    const rated = () => $("mode").selectedIndex === 3;
+    function ratingPanel(r, message = "") {
+      const panel = $("rating");
+      panel.replaceChildren();
+      const candidate = key(r),
+        current = ratings.get(candidate) || 0;
+      const feedback = document.createElement("small");
+      feedback.setAttribute("role", "status");
+      feedback.textContent =
+        message ||
+        (current ? current + "/5 · Saved locally" : "Rate this clip");
+      for (const stars of [1, 2, 3, 4, 5, 0]) {
+        const btn = document.createElement("button");
+        btn.textContent = stars ? "★" : "Clear";
+        btn.className = stars ? "star" + (stars <= current ? " lit" : "") : "";
+        btn.setAttribute(
+          "aria-label",
+          stars ? "Rate " + stars + " out of 5" : "Clear rating",
+        );
+        btn.disabled = !stars && !current;
+        btn.onclick = async () => {
+          panel.querySelectorAll("button").forEach((b) => (b.disabled = true));
+          feedback.textContent = "Saving…";
+          try {
+            const response = await fetch("/ratings", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ candidate, stars }),
+            });
+            if (!response.ok) throw Error();
+            if (stars) ratings.set(candidate, stars);
+            else ratings.delete(candidate);
+            if (rated()) refresh(selected);
+            else {
+              table();
+              if (selected === r) ratingPanel(r);
+            }
+          } catch {
+            if (selected === r) ratingPanel(r, "Save failed · try again");
+          }
+        };
+        panel.append(btn);
+      }
+      panel.append(feedback);
+    }
+    function options(id, values) {
+      $(id).replaceChildren(...values.map((v) => new Option(v, v)));
+    }
+    async function load(blob, name) {
+      try {
+        if (new Uint8Array(await blob.slice(0, 1).arrayBuffer())[0] === 31)
+          blob = await new Response(
+            blob.stream().pipeThrough(new DecompressionStream("gzip")),
+          ).blob();
+        const d = JSON.parse(await blob.text());
+        const models = [
+          ...new Set(
+            d.chapters.flatMap((c) =>
+              Object.entries(c.model_timelines || {})
+                .filter(([, pts]) => pts.some((p) => p.x))
+                .map(([m]) => m),
+            ),
+          ),
+        ];
+        if (!models.length)
+          throw Error(
+            "No grouped x contributions. Export an EBM timeline with --contributions groups.",
+          );
+        data = d;
+        $("sets").disabled = !d.chapters.some(
+          (c) => typeof c.both_won === "boolean",
+        );
+        $("sets").selectedIndex = $("sets").disabled ? 1 : 0;
+        source = name;
+        URL.revokeObjectURL(url);
+        url = d.video_id === "c4HG3NDgD1Y" ? "/recording" : "";
+        attached = d.video_id;
+        $("local").value = "";
+        options("model", models);
+        options("map", ["All maps", ...new Set(d.chapters.map((c) => c.map))]);
+        reset();
+      } catch (e) {
+        $("status").textContent = e.message;
+      }
+    }
+    const leadSeconds = () => Math.max(1, Number($("lead").value));
+    const chaosFirst = () => $("sort").value === "chaos";
+    function reset() {
+      rows = rank(data, $("model").value, leadSeconds());
+      $("queens").disabled = !data.chapters.some((c) =>
+        Array.isArray(c.queen_windows),
+      );
+      $("famine").disabled = !data.chapters.some((c) =>
+        Array.isArray(c.famine_windows),
+      );
+      $("story").disabled = !data.chapters.some((c) => c.story);
+      $("story").querySelector('[value="clip"]').disabled = !data.chapters.some(
+        (c) => c.story?.clips?.length,
+      );
+      $("story").value = $("story").disabled ? "off" : "prefer";
+      saved.clear();
+      $("mode").selectedIndex = 0;
+      refresh();
+    }
+    function refresh(keep) {
+      const games = new Set();
+      const timing = $("timing").value;
+      const remaining = Math.max(0, Number($("remaining").value));
+      const eligible = new Map(
+        data.chapters
+          .filter((c) => $("sets").selectedIndex === 1 || c.both_won === true)
+          .map((c) => {
+            const half = (c.end_time - c.start_time) / 2;
+            const delay =
+              timing === "half"
+                ? half
+                : timing === "either"
+                  ? Math.min(30, half)
+                  : timing === "all"
+                    ? 0
+                    : 30;
+            return [
+              c.game_id,
+              { first: c.start_time + delay, last: c.end_time - remaining },
+            ];
+          }),
+      );
+      let count = 0;
+      const famine = $("famine").disabled ? "off" : $("famine").value;
+      const prefer = famine === "prefer" && $("mode").selectedIndex === 0;
+      const mode = $("story").value;
+      const skipRespawns =
+        $("queens").selectedIndex === 0 && $("mode").selectedIndex < 2;
+      const ordered = storyOrder(
+        skipRespawns ? rows.filter((r) => !r.queenRisk) : rows,
+        data.chapters,
+        mode,
+        prefer,
+      );
+      if (chaosFirst()) ordered.sort((a, b) => b.chaos - a.chaos);
+      const nearest = new Map();
+      if (mode === "clip") {
+        for (const { bonus, t } of ordered)
+          nearest.set(
+            bonus.anchor,
+            Math.max(nearest.get(bonus.anchor) ?? -Infinity, t),
+          );
+        if (!chaosFirst()) ordered.sort((a, b) => a.t - b.t);
+      }
+      const keepKey = keep?.game ? key(keep) : null;
+      visible = ordered.filter((r) => {
+        if (mode === "clip" && r.t !== nearest.get(r.bonus.anchor))
+          return false;
+        if (famine === "only" && !r.famine) return false;
+        if ($("map").selectedIndex > 0 && r.map !== $("map").value)
+          return false;
+        const window = eligible.get(r.game);
+        if (
+          !window ||
+          r.t < window.first ||
+          ((!r.bonus || r.bonus.kind === "jump") && r.t > window.last)
+        )
+          return false;
+        count++;
+        if (rated()) return ratings.has(key(r));
+        if ($("mode").selectedIndex === 2) return saved.has(key(r));
+        if (!$("mode").selectedIndex && games.has(r.game)) return false;
+        games.add(r.game);
+        return true;
+      });
+      if (rated())
+        visible.sort((a, b) => ratings.get(key(b)) - ratings.get(key(a)));
+      $("cancel").textContent = chaosFirst()
+        ? rated()
+          ? "Chaos"
+          : "Chaos ↓"
+        : rated() || prefer || mode !== "off"
+          ? "Cancel"
+          : "Cancel ↓";
+      $("status").textContent =
+        source + " · " + count + " states · " + visible.length + " candidates";
+      limit = 100;
+      document.querySelector("section").scrollTop = 0;
+      table();
+      show(visible.find((r) => key(r) === keepKey) ?? visible[0]);
+    }
+    function table() {
+      body.replaceChildren();
+      visible.slice(0, limit).forEach((r, i) => {
+        const tr = body.insertRow();
+        for (const v of [
+          (saved.has(key(r)) ? "★ " : "") + (i + 1),
+          r.game,
+          r.map + (r.famine ? " • F" : " "),
+          time(r.t),
+          r.gold.toFixed(1) + "%",
+          chaosFirst() ? r.chaos.toFixed(1) : r.cancellation.toFixed(3),
+          ratings.has(key(r)) ? ratings.get(key(r)) + " ★" : "—",
+        ])
+          tr.insertCell().textContent = v;
+        tr.onclick = () => show(r);
+        tr.classList.toggle("active", r === selected);
+      });
+      if (limit < visible.length) {
+        const cell = body.insertRow().insertCell();
+        cell.colSpan = 7;
+        cell.textContent = "Show 100 more ↓";
+        cell.onclick = () => {
+          limit += 100;
+          table();
+        };
+      }
+      $("export").textContent = "Export picks (" + saved.size + ")";
+      $("export").disabled = !saved.size;
+    }
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (
+          event.key !== "ArrowDown" ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.target.closest("input, select, textarea, [contenteditable]") ||
+          !selected
+        )
+          return;
+        event.preventDefault();
+        const next = visible.indexOf(selected) + 1;
+        if (!visible[next] || event.repeat) return;
+        if (next >= limit) {
+          limit = next + 100;
+          table();
+        }
+        show(visible[next], true);
+        body.rows[next].scrollIntoView({ block: "nearest" });
+      },
+      true,
+    );
+    function show(r, autoplay = false) {
+      document.querySelector("video")?.pause();
+      selected = r;
+      Array.from(body.rows).forEach((tr, i) =>
+        tr.classList.toggle("active", visible[i] === r),
+      );
+      if (!r) {
+        $("detail").textContent = "No candidates in this view.";
+        return;
+      }
+      $("detail").innerHTML =
+        '<header><h2 id=title></h2><button id=save></button></header><div id=rating></div><div id=media></div><nav id=follow></nav><details id=why><summary>Reveal set &amp; finish (spoilers)</summary><p id=storyText></p></details><div id=state></div><header><b id=blue style="color:#79baff"></b><small id=score></small><b id=gold></b></header><div id=bars></div><footer id=controls></footer>';
+      ratingPanel(r);
+      $("title").textContent =
+        (r.famine ? "Famine · " : "") +
+        r.map +
+        " · Game " +
+        r.game +
+        " · " +
+        time(r.t);
+      $("gold").textContent = "Gold " + r.gold.toFixed(1) + "% →";
+      $("blue").textContent = "← Blue " + (100 - r.gold).toFixed(1) + "%";
+      $("score").textContent = r.cancellation.toFixed(3) + " cancellation";
+      const movement = document.createElement("p");
+      movement.textContent = `Chaos ${r.chaos.toFixed(1)} · ${r.reversal.toFixed(1)} pp reversed · Gold ${r.goldStart.toFixed(1)}% → ${r.gold.toFixed(1)}%`;
+      if (r.queenRisk)
+        movement.textContent += " · Check " + r.queenRisk + " queen visibility";
+      $("media").after(movement);
+      $("save").textContent = saved.has(key(r)) ? "★ Remove" : "☆ Save pick";
+      $("save").onclick = () => {
+        if (saved.has(key(r))) saved.delete(key(r));
+        else saved.add(key(r));
+        if ($("mode").selectedIndex === 2) refresh();
+        else {
+          table();
+          $("save").textContent = saved.has(key(r))
+            ? "★ Remove"
+            : "☆ Save pick";
+        }
+      };
+      const chapter = data.chapters.find((c) => c.game_id === r.game);
+      const points = chapter.model_timelines[$("model").value];
+      const story = chapter.story;
+      $("why").hidden = !story?.setWinner;
+      if (story?.setWinner) {
+        const f = story.finish;
+        const info = [
+          `${story.setWinner} won the set. TrueSkill gave them ${(100 * story.openingChance).toFixed(1)}% in game one.`,
+        ];
+        if (f)
+          info.push(
+            `${f.move} finish at ${time(f.at)} by ${f.player || "seat " + f.seat}${f.source === "roster" ? " (inferred queen)" : ""}.`,
+          );
+        if (f?.rank)
+          info.push(
+            `KQ45 ${f.role} form ranked #${f.rank} of ${f.prior + 1} recorded tournaments through KQ45.`,
+          );
+        $("storyText").textContent = info.join(" ");
+      }
+      function state(t) {
+        const pt = points.findLast((p) => p.t <= t + 0.001);
+        const box = $("state");
+        box.replaceChildren();
+        if (!pt?.ee || !pt.pw) return;
+        const piece = (c) =>
+          (c & 1 ? "Fast " : "") +
+          (c & 2 ? "Warrior" : c & 4 ? "Berry" : "Drone");
+        const line = (a, label, b) => {
+          const row = document.createElement("header");
+          for (const [value, color] of [
+            [a, "#79baff"],
+            [label, "#bac4da"],
+            [b, "#ffce65"],
+          ]) {
+            const el = document.createElement("small");
+            el.style.color = color;
+            el.textContent = value;
+            row.append(el);
+          }
+          box.append(row);
+        };
+        line("Blue", "Logged state · " + time(t), "Gold");
+        line(pt.ee[0], "Eggs", pt.ee[1]);
+        if (pt.bc) line(pt.bc[0], "Berries in", pt.bc[1]);
+        ["Stripes", "Abs", "Skulls", "Checks"].forEach((label, i) =>
+          line(piece(pt.pw[0][i]), label, piece(pt.pw[1][i])),
+        );
+        if (Number.isFinite(pt.sx)) {
+          const x = Math.max(
+            0,
+            Math.min(1920, pt.sx + (pt.sv || 0) * (t - pt.t)),
+          );
+          const track = document.createElement("i");
+          track.style.display = "block";
+          track.style.margin = "10px 0 20px";
+          const marker = document.createElement("span");
+          marker.style.cssText =
+            "position:absolute;top:-5px;transform:translateX(-50%);left:" +
+            x / 19.2 +
+            "%";
+          marker.textContent = "🐌";
+          track.append(marker);
+          box.append(track);
+        }
+      }
+      state(r.t);
+      const scale = Math.max(1, ...r.values.map(Math.abs));
+      $("bars").innerHTML = r.values
+        .map(
+          (v, i) =>
+            `<div>${Object.keys(groups)[i]}<i><em style="${v < 0 ? "left:50%;background:#ffce65" : "right:50%;background:#79baff"};width:${(50 * Math.abs(v)) / scale}%"></em></i><span>${v > 0 ? "+" : ""}${v.toFixed(3)}</span></div>`,
+        )
+        .join("");
+      const end = r.t + Number($("offset").value),
+        start = Math.max(0, end - Math.max(1, Number($("lead").value)));
+      function button(parent, text, fn) {
+        const b = document.createElement("button");
+        b.textContent = text;
+        b.onclick = fn;
+        $(parent).append(b);
+      }
+      if (url && attached === r.video) {
+        const v = document.createElement("video");
+        v.controls = true;
+        v.src = url;
+        v.playsInline = true;
+        $("media").append(v);
+        v.onloadedmetadata = () => {
+          if (end < 0 || end > v.duration) {
+            $("media").textContent = "Timestamp outside video. Adjust offset.";
+            return;
+          }
+          v.currentTime = autoplay ? start : end;
+          if (autoplay && v.isConnected)
+            v.play().catch(() => {
+              if (v.isConnected) $("controls").append(" Press Play to start.");
+            });
+        };
+        let cutoff = end;
+        const stop = () => {
+          if (v.currentTime >= cutoff) {
+            v.pause();
+            if (v.currentTime > cutoff + 0.001) v.currentTime = cutoff;
+            cutoff = end;
+          } else if (!v.paused) requestAnimationFrame(stop);
+        };
+        // The initial still and completed replays both sit at the cutoff.
+        v.onplay = () => {
+          if (v.currentTime >= cutoff - 0.001 || v.currentTime < start)
+            v.currentTime = start;
+          stop();
+        };
+        v.ontimeupdate = v.onseeked = () => {
+          if (v.isConnected) state(v.currentTime - Number($("offset").value));
+        };
+        v.onerror = () => {
+          $("media").textContent = "Cannot decode this video.";
+        };
+        if (r.bonus)
+          button("follow", "▶ Bonus footage · reveals play", () => {
+            cutoff = Math.min(
+              v.duration,
+              r.bonus.end + Number($("offset").value),
+            );
+            v.currentTime = r.bonus.start + Number($("offset").value);
+            v.play().catch(() => {
+              if (v.isConnected) $("follow").append(" Press Play to continue.");
+            });
+          });
+        button("controls", "▶ Replay lead-in", () => {
+          cutoff = end;
+          v.currentTime = start;
+          v.play();
+        });
+        button("controls", "Detach video", () => {
+          URL.revokeObjectURL(url);
+          url = "";
+          $("local").value = "";
+          show(r);
+        });
+      } else if (/^[\w-]{11}$/.test(r.video || "") && end > 0) {
+        button("media", "▶ Preview on YouTube (approximate)", () => {
+          $("media").innerHTML =
+            `<iframe allow="autoplay" src="https://www.youtube-nocookie.com/embed/${r.video}?start=${Math.floor(start)}&end=${Math.ceil(end)}&autoplay=1"></iframe>`;
+        });
+      } else
+        $("media").textContent =
+          "Attach a local recording to preview this state.";
+      if (r.bonus?.kind === "clip") {
+        const clip = story.clips.find((c) => c.start === r.bonus.anchor);
+        if (clip?.slug && /^[a-zA-Z0-9_-]+$/.test(clip.slug)) {
+          const a = document.createElement("a");
+          a.href = "https://clips.twitch.tv/" + clip.slug;
+          a.target = "_blank";
+          a.rel = "noreferrer";
+          a.style.color = "#ffce65";
+          a.textContent = "▶ Twitch follow-up · " + time(clip.start);
+          $("follow").append(a);
+        }
+      }
+      $("controls").append(
+        "Source " +
+          (r.video || "local") +
+          " · " +
+          start.toFixed(2) +
+          "–" +
+          end.toFixed(2) +
+          " s",
+      );
+    }
+    $("file").onchange = (e) => {
+      const f = e.target.files[0];
+      if (f) load(f, f.name);
+    };
+    $("local").onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f || !selected) return;
+      URL.revokeObjectURL(url);
+      url = URL.createObjectURL(f);
+      attached = selected.video;
+      show(selected);
+    };
+    $("sort").onchange =
+      $("mode").onchange =
+      $("map").onchange =
+      $("story").onchange =
+      $("sets").onchange =
+      $("famine").onchange =
+      $("remaining").onchange =
+      $("queens").onchange =
+      $("timing").onchange =
+        refresh;
+    $("model").onchange = reset;
+    $("lead").onchange = () => {
+      rows = rank(data, $("model").value, leadSeconds());
+      refresh(selected);
+    };
+    $("offset").onchange = () => show(selected);
+    $("export").onclick = () => {
+      const picks = storyOrder(rows, data.chapters, "prefer", false)
+        .filter((r) => saved.has(key(r)))
+        .map((r) => ({
+          ...r,
+          rating: ratings.get(key(r)) ?? null,
+          values: Object.fromEntries(
+            Object.keys(groups).map((k, i) => [k, r.values[i]]),
+          ),
+        }));
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob(
+          [
+            JSON.stringify(
+              {
+                source,
+                model: $("model").value,
+                leadSeconds: +$("lead").value,
+                offsetSeconds: +$("offset").value,
+                picks,
+              },
+              null,
+              2,
+            ),
+          ],
+          { type: "application/json" },
+        ),
+      );
+      a.download = "candidates.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    try {
+      for (const row of await (await fetch("/ratings")).json())
+        ratings.set(row.candidate, row.stars);
+    } catch {
+      $("status").insertAdjacentText(
+        "beforebegin",
+        "Could not load local ratings. Refresh to retry.",
+      );
+    }
+    const finals = location.hash === "#finals";
+    const link = document.createElement("a");
+    link.href = finals ? "/" : "/#finals";
+    link.target = "_blank";
+    link.style.color = "#79baff";
+    link.textContent = finals ? "Open Cab 4" : "Cab 2 · Twitch clips ↗";
+    $("status").after(link);
+    if (finals) {
+      await load(
+        await (await fetch("/finals")).blob(),
+        "KQ45 · Cab 2 · Grand finals · approximate video sync",
+      );
+      $("mode").selectedIndex = 1;
+      $("story").value = "clip";
+      $("sort").value = "classic";
+      refresh();
+    } else {
+      const kq45 = await fetch("/kq45");
+      if (kq45.ok)
+        await load(await kq45.blob(), "KQ45 · Cab 4 · Double Elimination");
+      else {
+        const res = await fetch("/sample");
+        if (res.ok) load(await res.blob(), "KQ50 finals • sample");
+        else
+          $("status").textContent =
+            "Load a highlights chapters .json or .json.gz file to begin.";
+      }
+    }
+  </script>
+</html>

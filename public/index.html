@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Who would win? · KQuity</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #stage iframe {
+      position: absolute;
+      inset: 0;
+    }
+    :root {
+      color-scheme: dark;
+      --blue: #78bcff;
+      --gold: #ffce58;
+      --line: #343746;
+      --muted: #acb3c7;
+    }
+    body {
+      margin: 0 auto;
+      padding: 22px 3%;
+      max-width: 1480px;
+      background: #101119;
+      color: #faf9f4;
+      font: 16px system-ui;
+    }
+    header,
+    section,
+    form,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    b,
+    small,
+    .mono {
+      font:
+        bold 14px ui-monospace,
+        monospace;
+      letter-spacing: 0.03em;
+    }
+    header b,
+    strong,
+    .gold {
+      color: var(--gold);
+    }
+    .blue {
+      color: var(--blue);
+    }
+    h1 {
+      font-size: clamp(32px, 4vw, 60px);
+      letter-spacing: -0.05em;
+      margin: 0;
+      font-weight: 950;
+      text-transform: uppercase;
+      font-style: italic;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 24%);
+      gap: 22px;
+      align-items: start;
+      margin: 18px 0;
+    }
+    article,
+    aside {
+      background: #1b1d29;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      min-width: 0;
+    }
+    aside h2 {
+      font-size: 21px;
+      margin: 0 0 18px;
+    }
+    #stage {
+      background: #08090d;
+      aspect-ratio: 16/9;
+      position: relative;
+      margin: 14px 0 0;
+      overflow: hidden;
+      border-radius: 9px 9px 0 0;
+    }
+    video,
+    #stage iframe {
+      display: block;
+      border: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    #progress {
+      height: 4px;
+      background: var(--line);
+      margin-bottom: 14px;
+    }
+    #bar {
+      height: 100%;
+      background: var(--gold);
+      width: 0;
+    }
+    button,
+    input {
+      border: none;
+      border-radius: 9px;
+      padding: 14px;
+      font: bold 16px system-ui;
+      min-width: 0;
+    }
+    button {
+      background: var(--gold);
+      color: #12131a;
+      cursor: pointer;
+    }
+    button:hover {
+      filter: brightness(1.12);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    button small {
+      display: block;
+      margin-top: 4px;
+      color: inherit;
+    }
+    .quiet,
+    input {
+      background: #303444;
+      color: #fff;
+    }
+    .quiet {
+      font-size: 14px;
+      padding: 9px 13px;
+    }
+    #under {
+      background: var(--blue);
+    }
+    #choices button,
+    input {
+      flex: 1;
+    }
+    #odds {
+      font-size: clamp(18px, 2vw, 25px);
+      font-weight: 800;
+    }
+    small,
+    p,
+    details {
+      color: var(--muted);
+    }
+    p {
+      margin: 10px 0;
+    }
+    details {
+      margin: 18px 0;
+      line-height: 1.6;
+    }
+    summary {
+      cursor: pointer;
+    }
+    #board section {
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+      overflow-wrap: anywhere;
+    }
+    #board section span {
+      min-width: 0;
+    }
+    #board small {
+      display: block;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+    #board b {
+      white-space: nowrap;
+    }
+    #board .me {
+      color: var(--gold);
+    }
+    #action {
+      margin-top: 12px;
+    }
+    #action:empty,
+    #error:empty {
+      display: none;
+    }
+    #action section {
+      flex-wrap: wrap;
+    }
+    #round {
+      color: var(--muted);
+    }
+    #error {
+      color: #ffaaa1;
+    }
+    #shield {
+      position: absolute;
+      inset: 0;
+    }
+    /* Hide YouTube's title card and thumbnail until the reel first plays. */
+    #shield.cover {
+      background: #08090d;
+    }
+    #rules li {
+      margin: 6px 0;
+    }
+    #rules ol,
+    .intro ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .intro li {
+      margin: 6px 0;
+    }
+    .intro {
+      margin: 4px 0 14px;
+    }
+    @media (min-width: 861px) {
+      .intro {
+        display: none;
+      }
+    }
+    #watch {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 4px 20px #0009;
+    }
+    /* Post-game: keep the player alive (YouTube must stay rendered) but fold
+       it away until a round is replayed. */
+    article.folded #stage,
+    article.folded #progress {
+      height: 0;
+      aspect-ratio: auto;
+      margin: 0;
+    }
+    .luck {
+      margin: 14px 0 4px;
+    }
+    .luck .axis {
+      position: relative;
+      height: 34px;
+      margin: 6px 12px 0;
+    }
+    .luck .line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 16px;
+      height: 2px;
+      background: var(--line);
+    }
+    .luck .band {
+      position: absolute;
+      top: 9px;
+      height: 16px;
+      border-radius: 4px;
+      background: #78bcff33;
+      border: 1px solid #78bcff66;
+    }
+    .luck .tick {
+      position: absolute;
+      top: 6px;
+      width: 2px;
+      height: 22px;
+      background: var(--muted);
+      transform: translateX(-50%);
+    }
+    .luck .you {
+      position: absolute;
+      top: 4px;
+      width: 4px;
+      height: 26px;
+      border-radius: 2px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+    .luck .labels {
+      position: relative;
+      height: 16px;
+      margin: 0 12px;
+      color: var(--muted);
+      font:
+        11px ui-monospace,
+        monospace;
+    }
+    .luck .labels span {
+      position: absolute;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    #recap {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+    #recap th {
+      text-align: left;
+      color: var(--muted);
+      font:
+        bold 12px ui-monospace,
+        monospace;
+      letter-spacing: 0.03em;
+      padding: 0 8px 6px;
+    }
+    #recap td {
+      border-top: 1px solid var(--line);
+      padding: 7px 8px;
+      white-space: nowrap;
+    }
+    #recap td small {
+      display: block;
+      font-size: 12px;
+    }
+    #recap .num {
+      text-align: right;
+    }
+    #recap .won {
+      color: #8fe3a8;
+    }
+    #recap .lost {
+      color: #ffaaa1;
+    }
+    #recap tr.playing td {
+      background: #262938;
+    }
+    #recap button {
+      padding: 6px 10px;
+    }
+    .verdict {
+      margin: 0 0 4px;
+      font-size: clamp(22px, 2.4vw, 30px);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stats div {
+      background: #262938;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stats strong {
+      display: block;
+      font-size: 22px;
+      color: #faf9f4;
+    }
+    .stats small {
+      display: block;
+    }
+    #recap-wrap {
+      overflow-x: auto;
+    }
+    @media (max-width: 860px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      #recap .map,
+      #recap .long {
+        display: none;
+      }
+      #recap td,
+      #recap th {
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+    }
+    #state {
+      margin: 4px 0 10px;
+      padding: 10px 12px 8px;
+      background: #232634;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    #state .teams {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    #state .team {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #state .team.blue {
+      align-items: flex-end;
+    }
+    #state .line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #state .eggs {
+      display: flex;
+      gap: 4px;
+    }
+    #state .egg {
+      width: 12px;
+      height: 17px;
+      image-rendering: pixelated;
+    }
+    #state .egg.lost {
+      opacity: 0.2;
+      filter: grayscale(1);
+    }
+    #state .berries {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font:
+        bold 13px ui-monospace,
+        monospace;
+    }
+    .berry-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #a855f7;
+      box-shadow: 0 0 0 1px #111;
+    }
+    #state .pieces {
+      display: flex;
+      gap: 6px;
+    }
+    .sprite {
+      position: relative;
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    /* The art fills the middle of its box: draw it larger, centred. */
+    .sprite img {
+      width: 46px;
+      height: 46px;
+      margin: -7px;
+      display: block;
+      image-rendering: pixelated;
+    }
+    .sprite .speed {
+      position: absolute;
+      right: -4px;
+      bottom: -3px;
+      font-size: 11px;
+      line-height: 1;
+      filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000);
+    }
+    .sprite .berry-dot {
+      position: absolute;
+      left: -1px;
+      bottom: 1px;
+    }
+    #state .track {
+      position: relative;
+      height: 6px;
+      margin: 18px 16px 10px;
+      border-radius: 3px;
+      background: #303444;
+    }
+    #state .snail {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -60%);
+    }
+    #state .snail img {
+      display: block;
+      width: 31px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px #000c);
+    }
+    #state .snail.left img {
+      transform: scaleX(-1);
+    }
+    #state .snail .speed {
+      position: absolute;
+      right: -2px;
+      top: -8px;
+      font-size: 12px;
+    }
+    #state .note {
+      text-align: center;
+      color: #ffb27a;
+      font:
+        bold 12px ui-monospace,
+        monospace;
+    }
+    #extras {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 860px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      article {
+        padding: 12px;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+      body {
+        padding: 12px 3%;
+      }
+      button {
+        padding: 11px 8px;
+      }
+      small,
+      b {
+        font-size: 12px;
+      }
+      #player {
+        overflow-wrap: anywhere;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      #choices {
+        gap: 8px;
+      }
+    }
+    @media (min-width: 861px) {
+      body {
+        padding-top: 12px;
+        max-width: min(1480px, calc(242vh - 700px));
+        min-width: min(100%, 1000px);
+      }
+      h1 {
+        font-size: clamp(32px, 5vh, 52px);
+      }
+      header {
+        padding-bottom: 10px;
+      }
+      main {
+        margin: 12px 0;
+      }
+      article {
+        padding: 14px;
+      }
+      #stage {
+        margin-top: 10px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <b>◆ KQUITY</b>
+      <h1>Who would win?</h1>
+    </div>
+    <span class="mono" id="player"></span>
+  </header>
+  <main>
+    <article>
+      <section>
+        <b id="round">Loading rounds…</b><small id="map"></small
+        ><button class="quiet" id="sound">Sound off</button>
+      </section>
+      <div id="stage">
+        <video playsinline muted preload="auto" id="video"></video>
+        <div id="yt" hidden></div>
+        <div id="shield"></div>
+        <button id="watch" hidden>▶ Play clip</button>
+      </div>
+      <div id="progress"><div id="bar"></div></div>
+      <div class="row">
+        <span id="odds" aria-live="polite">Watch the play</span
+        ><button id="replay" class="quiet" hidden>↻ Replay</button>
+      </div>
+      <div id="state" hidden></div>
+      <p id="error" role="alert"></p>
+      <div id="action"></div>
+    </article>
+    <aside>
+      <h2 id="side-title">How to play</h2>
+      <div id="board" hidden></div>
+      <div id="rules">
+        <ol>
+          <li>Watch four seconds of Killer Queen. The clip freezes.</li>
+          <li>
+            KQuity shows Gold’s chance to win from that moment. Think Gold’s
+            chances are better? Take <strong>Over</strong>. Think Blue’s are?
+            Take <strong class="blue">Under</strong>.
+          </li>
+          <li>
+            Points follow the odds. At Gold 60%, Over earns +40 if Gold wins and
+            −60 if Blue wins. Under is the reverse.
+          </li>
+          <li>
+            Picks are final. The leaderboard unlocks after your last round.
+          </li>
+        </ol>
+      </div>
+    </aside>
+  </main>
+  <script type="module">
+    const el = (id) => document.getElementById(id),
+      v = el("video"),
+      signed = (x) => (x > 0 ? "+" : "") + x,
+      youtubeId = (clip) =>
+        clip.match(/^https:\/\/youtu\.be\/([\w-]{11})$/)?.[1];
+    let data,
+      media,
+      muted = true,
+      busy = false,
+      stopTime,
+      animation,
+      done,
+      started = false;
+    function error(msg) {
+      el("error").textContent = msg;
+    }
+
+    // Both players expose time(), seek(t), play() (rejects when autoplay is
+    // blocked), pause() and mute(bool).
+    async function html5(clip) {
+      // The local Workers asset server can return 200 to Range requests.
+      // Load this short reel once so the browser can seek to every freeze.
+      const response = await fetch(clip);
+      if (!response.ok) throw Error("Recording unavailable. Refresh to retry.");
+      const url = URL.createObjectURL(await response.blob());
+      if (v.src) URL.revokeObjectURL(v.src);
+      v.src = url;
+      v.muted = muted;
+      v.ontimeupdate = () => {
+        if (started && v.currentTime >= stopTime) tick();
+      };
+      v.onerror = () =>
+        error("Couldn’t play this recording. Refresh to retry.");
+      return {
+        time: () => v.currentTime,
+        seek: (t) => (v.currentTime = t),
+        play: () => v.play(),
+        pause: () => v.pause(),
+        mute: (m) => (v.muted = m),
+      };
+    }
+    let youtubeApi;
+    function loadYoutubeApi() {
+      return (youtubeApi ??= new Promise((resolve, reject) => {
+        window.onYouTubeIframeAPIReady = resolve;
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.onerror = () =>
+          reject(Error("YouTube didn’t load. Refresh to retry."));
+        document.head.append(script);
+      }));
+    }
+    async function youtube(id) {
+      await loadYoutubeApi();
+      v.hidden = true;
+      el("yt").hidden = false;
+      el("shield").classList.add("cover");
+      return new Promise((resolve) => {
+        // The API reports time coarsely, so extrapolate from the last
+        // PLAYING event with the wall clock for a tight freeze.
+        let base = 0,
+          since = 0,
+          target = null,
+          playing = false,
+          wanted = false,
+          onPlaying;
+        const P = YT.PlayerState,
+          player = new YT.Player("yt", {
+            videoId: id,
+            width: "100%",
+            height: "100%",
+            playerVars: {
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              iv_load_policy: 3,
+              playsinline: 1,
+              rel: 0,
+              mute: 1,
+            },
+            events: {
+              onReady: () => resolve(api),
+              onStateChange: ({ data: state }) => {
+                // seekTo() from the cued state starts playback; undo that.
+                if (state === P.PLAYING && !wanted) return player.pauseVideo();
+                // Right after seekTo() the reported time can still be stale.
+                if (state === P.PLAYING) {
+                  base = target ?? player.getCurrentTime();
+                  target = null;
+                  since = performance.now();
+                  playing = true;
+                  el("shield").classList.remove("cover");
+                  onPlaying?.();
+                } else if (playing) {
+                  base = api.time();
+                  playing = false;
+                }
+              },
+              onError: () => useFallback(),
+            },
+          }),
+          api = {
+            youtube: true,
+            time: () =>
+              playing ? base + (performance.now() - since) / 1000 : base,
+            seek(t) {
+              base = target = t;
+              playing = false;
+              player.seekTo(t, true);
+            },
+            play() {
+              wanted = true;
+              player.playVideo();
+              return new Promise((ok, fail) => {
+                const timer = setTimeout(() => {
+                  if (!playing) fail(Error("Autoplay blocked"));
+                }, 3000);
+                onPlaying = () => {
+                  clearTimeout(timer);
+                  ok();
+                };
+              });
+            },
+            pause() {
+              wanted = false;
+              playing = false;
+              player.pauseVideo();
+            },
+            mute: (m) => (m ? player.mute() : player.unMute()),
+          };
+      });
+    }
+    async function ensureMedia(clip, fallback) {
+      if (media?.clip === clip) return;
+      el("round").textContent = "Loading video…";
+      const id = youtubeId(clip);
+      media = { ...(await (id ? youtube(id) : html5(clip))), clip, fallback };
+      media.mute(muted);
+    }
+    // YouTube sometimes can't serve part of the reel (seen: nothing past 60 s
+    // while it was still processing). Switch to our own copy and retry.
+    let switching;
+    async function useFallback() {
+      if (!media?.youtube) return;
+      if (!media.fallback)
+        return error("Couldn’t play this recording. Refresh to retry.");
+      if (switching) return switching;
+      const retry = el("watch").onclick,
+        { clip, fallback } = media;
+      stop();
+      switching = (async () => {
+        el("odds").textContent = "Loading video…";
+        document.querySelector("#stage iframe")?.setAttribute("hidden", "");
+        v.hidden = false;
+        el("shield").classList.remove("cover");
+        media = { ...(await html5(fallback)), clip, fallback: null };
+        media.mute(muted);
+        error("");
+        retry?.();
+      })().catch((e) => error(e.message));
+      return switching;
+    }
+
+    function rankings(d) {
+      const finished = Boolean(d.board);
+      el("side-title").textContent = finished ? "Leaderboard" : "How to play";
+      el("rules").hidden = finished;
+      el("board").hidden = !finished;
+      if (!finished) return;
+      el("board").innerHTML =
+        d.board
+          .map(
+            (p, i) =>
+              `<section class="${p.name === data.name ? "me" : ""}"><span>${i + 1}. ${p.name}<small>${p.played} / ${d.total} rounds</small></span><b>${signed(p.score)}</b></section>`,
+          )
+          .join("") || "<p>No scores yet.</p>";
+    }
+    async function load(body) {
+      if (busy) return;
+      busy = true;
+      try {
+        const res = await fetch(
+          "/api",
+          body
+            ? {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+              }
+            : {},
+        );
+        const d = await res.json();
+        if (!res.ok) throw Error(d.error || "Please refresh.");
+        error("");
+        const r = d.current ?? d.history.at(-1);
+        await ensureMedia(r.clip, r.fallback);
+        data = d;
+        if (!d.current && d.name && !body?.side) postgame();
+        else render(Boolean(body?.side) || !d.current);
+      } catch (e) {
+        error(e.message);
+      } finally {
+        busy = false;
+      }
+    }
+    el("sound").onclick = () => {
+      muted = !muted;
+      media?.mute(muted);
+      el("sound").textContent = muted ? "Sound off" : "Sound on";
+    };
+    function stop() {
+      cancelAnimationFrame(animation);
+      started = false;
+      media?.pause();
+      done = null;
+      el("watch").hidden = true;
+    }
+    function tick() {
+      if (!started) return;
+      const elapsed = media.time() - (stopTime - 4);
+      el("bar").style.width = Math.min(100, Math.max(0, elapsed * 25)) + "%";
+      if (elapsed >= 4) {
+        const callback = done;
+        stop();
+        media.seek(stopTime + 0.05);
+        callback?.();
+      } else animation = requestAnimationFrame(tick);
+    }
+    function play(part, callback) {
+      stop();
+      started = true;
+      done = callback;
+      stopTime = part.start + 4;
+      media.seek(part.start);
+      el("bar").style.width = "0";
+      el("watch").onclick = () => play(part, callback);
+      media.play().catch((e) => {
+        if (e.name === "AbortError" || !started) return;
+        // Muted YouTube autoplay is allowed, so a stall means it can't serve
+        // this part. Our own copy shows ▶ Play clip if autoplay is blocked.
+        if (media.youtube) useFallback();
+        else el("watch").hidden = false;
+      });
+      tick();
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && started) {
+        media.pause();
+        el("watch").hidden = false;
+      }
+    });
+    // The freeze-frame state, laid out like the mirrored reel: Gold left.
+    // Sprites and styling follow kq_stream_highlights' piece panel.
+    function showState(st) {
+      const box = el("state");
+      box.hidden = !st;
+      if (!st) return;
+      const chars = ["stripes", "abs", "skulls", "checks"],
+        label = (c) => c[0].toUpperCase() + c.slice(1);
+      const sprite = (team, char, w) =>
+        `<span class="sprite" title="${team === "gold" ? "Gold" : "Blue"} ${label(char)}: ${w.warrior ? "warrior" : "drone"}${w.speed ? " with speed" : ""}${w.berry ? ", carrying a berry" : ""}"><img alt="" src="/sprites/${team}-${w.warrior ? "warrior" : "drone"}-${char}.svg">${w.speed ? '<span class="speed">⚡</span>' : ""}${w.berry ? '<span class="berry-dot"></span>' : ""}</span>`;
+      const team = (t) => {
+        const eggs = [1, 2]
+          .map(
+            (k) =>
+              `<img class="egg${k > st.eggs[t] ? " lost" : ""}" alt="" src="/sprites/egg.png">`,
+          )
+          .join("");
+        const info = `<span class="eggs" title="${st.eggs[t]} egg${st.eggs[t] === 1 ? "" : "s"} left">${eggs}</span><span class="berries" title="Berries in hive"><span class="berry-dot"></span>${st.berries[t]}/12</span>`;
+        return `<div class="team ${t}"><b class="${t}">${t === "gold" ? "Gold" : "Blue"}</b><div class="line">${info}</div><div class="pieces">${st.workers[t].map((w, i) => sprite(t, chars[i], w)).join("")}</div></div>`;
+      };
+      let snail = "";
+      if (st.snail) {
+        const r = st.snail.rider;
+        snail = `<div class="track" title="Snail track"><span class="snail ${st.snail.facing}" style="left:${100 * st.snail.at}%" title="${r ? `Ridden by ${r.team === "gold" ? "Gold" : "Blue"} ${label(r.char)}` : "Snail idle"}"><img alt="Snail" src="/sprites/${r ? `snail-${r.team}-${r.char}` : "snail"}.png">${r?.speed ? '<span class="speed">⚡</span>' : ""}</span></div>`;
+      }
+      box.innerHTML =
+        `<div class="teams">${team("gold")}${team("blue")}</div>` +
+        snail +
+        (st.famine
+          ? `<div class="note">Berry famine: none left on the map</div>`
+          : "");
+    }
+    function render(result) {
+      stop();
+      el("stage").closest("article").classList.remove("folded");
+      const { name, title, current, history, total, season } = data;
+      const r = result ? history[data.picked ?? history.length - 1] : current;
+      const score = history.reduce((s, p) => s + p.points, 0);
+      el("player").textContent = name
+        ? name + "  /  " + signed(score) + " pts"
+        : "";
+      el("round").textContent =
+        title +
+        " " +
+        ((result ? r.round : current.position) + 1) +
+        " / " +
+        total;
+      el("map").textContent = r.map;
+      rankings(data);
+
+      const action = el("action"),
+        odds = el("odds"),
+        replay = el("replay");
+      replay.hidden = true;
+      const prediction = (part = r) => {
+        odds.innerHTML = `KQuity · <strong>Gold ${part.gold}%</strong>`;
+        showState(part.state);
+      };
+      showState(null);
+      if (!name) {
+        odds.textContent = "Think you can beat KQuity?";
+        // On narrow screens the sidebar sits below, so repeat the rules here.
+        action.innerHTML =
+          '<form><input aria-label="Leaderboard name" placeholder="Your nickname" required maxlength="20" autocomplete="off"><button>Start game →</button></form>';
+        const intro = el("rules").cloneNode(true);
+        intro.removeAttribute("id");
+        intro.className = "intro";
+        action.prepend(intro);
+        action.querySelector("form").onsubmit = (e) => {
+          e.preventDefault();
+          load({ name: e.target.elements[0].value.trim() });
+        };
+        return;
+      }
+      if (result) {
+        media.seek(r.start + 4.05);
+        el("bar").style.width = "100%";
+        prediction();
+        replay.hidden = false;
+        replay.onclick = () => {
+          showState(null);
+          play(r, prediction);
+        };
+        action.innerHTML = `<section><div><b class="${r.winner}">${r.winner === "gold" ? "Gold" : "Blue"} won · ${r.finish}</b><p>You picked ${r.side} · ${signed(r.points)} points</p></div>${current ? '<button id="next">Next round →</button>' : `<button id="next">See your results →</button>`}</section><div id="extras"></div>`;
+        el("next").onclick = () => (current ? render(false) : postgame());
+        for (const extra of r.extras || []) {
+          const b = document.createElement("button");
+          b.className = "quiet";
+          b.textContent = "▶ Alternate moment · Gold " + extra.gold + "%";
+          b.onclick = () => {
+            odds.textContent = "Alternate moment · Gold " + extra.gold + "%";
+            showState(null);
+            play(extra, () => showState(extra.state));
+          };
+          el("extras").append(b);
+        }
+        return;
+      }
+      function watch() {
+        replay.hidden = true;
+        odds.textContent = "Watch the play…";
+        showState(null);
+        action.replaceChildren();
+        play(r, () => {
+          prediction();
+          replay.hidden = false;
+          replay.onclick = watch;
+          // The reel is mirrored, so Gold's hive is on the left. Match it.
+          action.innerHTML = `<section id="choices"><button id="over">↑ Over · Gold<small>+${100 - r.gold} / −${r.gold} pts</small></button><button id="under">↓ Under · Blue<small>+${r.gold} / −${100 - r.gold} pts</small></button></section>`;
+          for (const side of ["under", "over"])
+            el(side).onclick = () => load({ season, id: current.id, side });
+        });
+      }
+      watch();
+    }
+    function postgame() {
+      stop();
+      const { name, history, total, board } = data,
+        odds = el("odds"),
+        replay = el("replay"),
+        score = history.reduce((s, p) => s + p.points, 0),
+        rank = board.findIndex((p) => p.name === name) + 1,
+        called = history.filter(
+          (p) => (p.side === "over") === (p.winner === "gold"),
+        ).length,
+        // KQuity "calls" its favourite; a 50% round has none.
+        kquity = history.filter(
+          (p) => p.gold !== 50 && p.gold > 50 === (p.winner === "gold"),
+        ).length,
+        best = history.reduce((a, b) => (b.points > a.points ? b : a)),
+        team = (t) => (t === "gold" ? "Gold" : "Blue");
+      el("player").textContent = name + "  /  " + signed(score) + " pts";
+      el("round").textContent = "Final results";
+      el("map").textContent = "";
+      el("bar").style.width = "100%";
+      el("stage").closest("article").classList.add("folded");
+      showState(null);
+      odds.innerHTML = `Final score · <strong>${signed(score)} pts</strong>`;
+      replay.hidden = true;
+      rankings(data);
+      const verdict =
+        score > 0
+          ? "You beat KQuity."
+          : score < 0
+            ? "KQuity wins this one."
+            : "Dead even with KQuity.";
+      // Random guessing: each pick wins or loses this round's |points| with
+      // equal chance, so the total has mean 0 and SD sqrt(sum of squares).
+      const sd = Math.sqrt(history.reduce((s, p) => s + p.points ** 2, 0)),
+        z = sd ? score / sd : 0,
+        span = Math.max(2.5 * sd, Math.abs(score) * 1.15, 1),
+        at = (x) => (50 + (50 * x) / span).toFixed(2) + "%",
+        band = Math.round(2 * sd);
+      const luck = `<div class="luck"><small>Random guessing lands within ±${band} pts 95% of the time (±2 SD). You’re ${Math.abs(z).toFixed(1)} SD ${score >= 0 ? "above" : "below"} chance${Math.abs(z) >= 2 ? " — that’s skill, not luck." : "."}</small><div class="axis"><div class="line"></div><div class="band" style="left:${at(-2 * sd)};right:calc(100% - ${at(2 * sd)})"></div><div class="tick" style="left:50%" title="Average random score: 0"></div><div class="you" style="left:${at(score)}" title="Your score: ${signed(score)}"></div></div><div class="labels"><span style="left:${at(-2 * sd)}">−${band}</span><span style="left:50%">0</span><span style="left:${at(2 * sd)}">+${band}</span></div><div class="labels"><span class="gold" style="left:${at(score)}"><b>You ${signed(score)}</b></span></div></div>`;
+      const rows = history
+        .map((p) => {
+          const ok = (p.side === "over") === (p.winner === "gold");
+          return `<tr data-round="${p.round}"><td>${p.round + 1}</td><td class="map">${p.map}</td><td>Gold ${p.gold}%</td><td class="${p.side === "over" ? "gold" : "blue"}">${p.side === "over" ? "Over<span class=long> · Gold</span>" : "Under<span class=long> · Blue</span>"}</td><td class="${p.winner}">${team(p.winner)}<small>${p.finish}</small></td><td class="num ${ok ? "won" : "lost"}">${signed(p.points)}</td><td><button class="quiet" aria-label="Replay round ${p.round + 1}">▶</button></td></tr>`;
+        })
+        .join("");
+      el("action").innerHTML =
+        `<h2 class="verdict">${verdict}</h2><p>Picking KQuity’s own number scores 0 on average, so anything above zero beats the model.</p>${luck}<div class="stats"><div><small>Leaderboard</small><strong>${rank ? "#" + rank : "—"}</strong><small>${rank ? "of " + board.length + " finished" : "outside the top 20"}</small></div><div><small>Winners called</small><strong>${called} / ${total}</strong><small>KQuity’s favourite: ${kquity} / ${total}</small></div><div><small>Best call</small><strong>${signed(best.points)}</strong><small>Round ${best.round + 1} · ${best.side} at Gold ${best.gold}%</small></div></div><div id="recap-wrap"><table id="recap"><thead><tr><th>#</th><th class="map">Map</th><th>KQuity</th><th>Your pick</th><th>Winner</th><th class="num">Pts</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      for (const tr of el("recap").tBodies[0].rows) {
+        const p = history[Number(tr.dataset.round)];
+        tr.querySelector("button").onclick = () => {
+          for (const other of el("recap").tBodies[0].rows)
+            other.classList.toggle("playing", other === tr);
+          el("map").textContent = p.map;
+          odds.innerHTML = `Round ${p.round + 1} · KQuity <strong>Gold ${p.gold}%</strong> · ${team(p.winner)} won`;
+          el("stage").closest("article").classList.remove("folded");
+          showState(null);
+          play(p, () => showState(p.state));
+          el("stage").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+      }
+    }
+    load();
+    setInterval(async () => {
+      if (data?.board && !document.hidden && !busy)
+        try {
+          const d = await (await fetch("/api")).json();
+          if (d.season === data.season) rankings(d);
+        } catch {}
+    }, 30000);
+  </script>
+</html>

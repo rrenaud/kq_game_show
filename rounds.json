@@ -1,0 +1,1278 @@
+{
+  "season": "reel-fe1dd42d-cb54",
+  "title": "Round",
+  "rounds": [
+    {
+      "id": 1581536,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 0,
+      "gold": 54,
+      "map": "Night",
+      "state": {
+        "eggs": {
+          "blue": 0,
+          "gold": 2
+        },
+        "berries": {
+          "blue": 0,
+          "gold": 2
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.737,
+          "facing": "left",
+          "rider": null
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "gold",
+      "finish": "Military",
+      "extras": []
+    },
+    {
+      "id": 1581598,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 5,
+      "gold": 32,
+      "map": "Twilight",
+      "state": {
+        "eggs": {
+          "blue": 2,
+          "gold": 1
+        },
+        "berries": {
+          "blue": 4,
+          "gold": 3
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.5,
+          "facing": "left",
+          "rider": null
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "gold",
+      "finish": "Economic",
+      "extras": []
+    },
+    {
+      "id": 1581609,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 10,
+      "gold": 76,
+      "map": "Dusk",
+      "state": {
+        "eggs": {
+          "blue": 2,
+          "gold": 2
+        },
+        "berries": {
+          "blue": 3,
+          "gold": 5
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.148,
+          "facing": "right",
+          "rider": {
+            "team": "blue",
+            "char": "stripes",
+            "speed": false
+          }
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "gold",
+      "finish": "Military",
+      "extras": [
+        {
+          "start": 70,
+          "gold": 74,
+          "state": {
+            "eggs": {
+              "blue": 0,
+              "gold": 1
+            },
+            "berries": {
+              "blue": 11,
+              "gold": 10
+            },
+            "workers": {
+              "blue": [
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                }
+              ],
+              "gold": [
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": true,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": true
+                }
+              ]
+            },
+            "snail": {
+              "at": 0.1,
+              "facing": "left",
+              "rider": {
+                "team": "gold",
+                "char": "abs",
+                "speed": false
+              }
+            },
+            "famine": false,
+            "gold_left": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 1581703,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 15,
+      "gold": 49,
+      "map": "Day",
+      "state": {
+        "eggs": {
+          "blue": 1,
+          "gold": 2
+        },
+        "berries": {
+          "blue": 0,
+          "gold": 0
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.359,
+          "facing": "right",
+          "rider": {
+            "team": "blue",
+            "char": "stripes",
+            "speed": false
+          }
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "blue",
+      "finish": "Military",
+      "extras": []
+    },
+    {
+      "id": 1581714,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 20,
+      "gold": 40,
+      "map": "Night",
+      "state": {
+        "eggs": {
+          "blue": 1,
+          "gold": 0
+        },
+        "berries": {
+          "blue": 2,
+          "gold": 8
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.848,
+          "facing": "right",
+          "rider": null
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "blue",
+      "finish": "Snail",
+      "extras": []
+    },
+    {
+      "id": 1581756,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 30,
+      "gold": 50,
+      "map": "Day",
+      "state": {
+        "eggs": {
+          "blue": 0,
+          "gold": 1
+        },
+        "berries": {
+          "blue": 0,
+          "gold": 0
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.831,
+          "facing": "right",
+          "rider": {
+            "team": "blue",
+            "char": "stripes",
+            "speed": false
+          }
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "blue",
+      "finish": "Military",
+      "extras": []
+    },
+    {
+      "id": 1581830,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 35,
+      "gold": 69,
+      "map": "Dusk",
+      "state": {
+        "eggs": {
+          "blue": 0,
+          "gold": 2
+        },
+        "berries": {
+          "blue": 0,
+          "gold": 6
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.782,
+          "facing": "right",
+          "rider": null
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "gold",
+      "finish": "Military",
+      "extras": []
+    },
+    {
+      "id": 1581844,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 40,
+      "gold": 40,
+      "map": "Night",
+      "state": {
+        "eggs": {
+          "blue": 1,
+          "gold": 1
+        },
+        "berries": {
+          "blue": 0,
+          "gold": 0
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.767,
+          "facing": "left",
+          "rider": {
+            "team": "gold",
+            "char": "skulls",
+            "speed": false
+          }
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "blue",
+      "finish": "Military",
+      "extras": []
+    },
+    {
+      "id": 1581857,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 45,
+      "gold": 17,
+      "map": "Day",
+      "state": {
+        "eggs": {
+          "blue": 2,
+          "gold": 1
+        },
+        "berries": {
+          "blue": 0,
+          "gold": 0
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": true,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.683,
+          "facing": "right",
+          "rider": null
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "blue",
+      "finish": "Military",
+      "extras": []
+    },
+    {
+      "id": 1581861,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 50,
+      "gold": 47,
+      "map": "Dusk",
+      "state": {
+        "eggs": {
+          "blue": 1,
+          "gold": 2
+        },
+        "berries": {
+          "blue": 1,
+          "gold": 1
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": true,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.885,
+          "facing": "right",
+          "rider": {
+            "team": "blue",
+            "char": "stripes",
+            "speed": false
+          }
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "gold",
+      "finish": "Military",
+      "extras": [
+        {
+          "start": 80,
+          "gold": 51,
+          "state": {
+            "eggs": {
+              "blue": 1,
+              "gold": 2
+            },
+            "berries": {
+              "blue": 1,
+              "gold": 1
+            },
+            "workers": {
+              "blue": [
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": true
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": true,
+                  "berry": false
+                }
+              ],
+              "gold": [
+                {
+                  "speed": true,
+                  "warrior": false,
+                  "berry": true
+                },
+                {
+                  "speed": true,
+                  "warrior": true,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": true
+                }
+              ]
+            },
+            "snail": {
+              "at": 0.886,
+              "facing": "right",
+              "rider": {
+                "team": "blue",
+                "char": "stripes",
+                "speed": false
+              }
+            },
+            "famine": false,
+            "gold_left": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 1581914,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 55,
+      "gold": 51,
+      "map": "Dusk",
+      "state": {
+        "eggs": {
+          "blue": 0,
+          "gold": 2
+        },
+        "berries": {
+          "blue": 6,
+          "gold": 4
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.743,
+          "facing": "left",
+          "rider": null
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "gold",
+      "finish": "Military",
+      "extras": []
+    },
+    {
+      "id": 1581919,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 60,
+      "gold": 20,
+      "map": "Dusk",
+      "state": {
+        "eggs": {
+          "blue": 2,
+          "gold": 0
+        },
+        "berries": {
+          "blue": 5,
+          "gold": 1
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": false,
+              "berry": true
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.311,
+          "facing": "right",
+          "rider": null
+        },
+        "famine": false,
+        "gold_left": true
+      },
+      "winner": "blue",
+      "finish": "Economic",
+      "extras": []
+    },
+    {
+      "id": 1581930,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 65,
+      "gold": 36,
+      "map": "Night",
+      "state": {
+        "eggs": {
+          "blue": 1,
+          "gold": 0
+        },
+        "berries": {
+          "blue": 8,
+          "gold": 10
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": true,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.806,
+          "facing": "right",
+          "rider": {
+            "team": "blue",
+            "char": "skulls",
+            "speed": false
+          }
+        },
+        "famine": true,
+        "gold_left": true
+      },
+      "winner": "gold",
+      "finish": "Economic",
+      "extras": []
+    },
+    {
+      "id": 1581725,
+      "clip": "https://youtu.be/5lMI27R-u0E",
+      "fallback": "/clips/reel-fe1dd42d-mirror.mp4",
+      "start": 25,
+      "gold": 45,
+      "map": "Dusk",
+      "state": {
+        "eggs": {
+          "blue": 2,
+          "gold": 1
+        },
+        "berries": {
+          "blue": 2,
+          "gold": 3
+        },
+        "workers": {
+          "blue": [
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ],
+          "gold": [
+            {
+              "speed": false,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            },
+            {
+              "speed": true,
+              "warrior": true,
+              "berry": false
+            },
+            {
+              "speed": false,
+              "warrior": false,
+              "berry": false
+            }
+          ]
+        },
+        "snail": {
+          "at": 0.366,
+          "facing": "left",
+          "rider": null
+        },
+        "famine": true,
+        "gold_left": true
+      },
+      "winner": "blue",
+      "finish": "Military",
+      "extras": [
+        {
+          "start": 75,
+          "gold": 61,
+          "state": {
+            "eggs": {
+              "blue": 2,
+              "gold": 2
+            },
+            "berries": {
+              "blue": 0,
+              "gold": 0
+            },
+            "workers": {
+              "blue": [
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": true,
+                  "warrior": true,
+                  "berry": false
+                },
+                {
+                  "speed": true,
+                  "warrior": true,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": true,
+                  "berry": false
+                }
+              ],
+              "gold": [
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": false,
+                  "warrior": false,
+                  "berry": false
+                },
+                {
+                  "speed": true,
+                  "warrior": false,
+                  "berry": false
+                }
+              ]
+            },
+            "snail": {
+              "at": 0.074,
+              "facing": "left",
+              "rider": null
+            },
+            "famine": false,
+            "gold_left": true
+          }
+        }
+      ]
+    }
+  ]
+}
