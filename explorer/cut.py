@@ -38,7 +38,12 @@ outcomes = {
     if int(r["id"]) in chapters
 }
 # Manually checked at the final encoded frame. Keep the rating tied to its original event.
-freeze_overrides = {"c4HG3NDgD1Y/1581598/6046.653": 6038.8}
+freeze_overrides = {
+    "c4HG3NDgD1Y/1581598/6046.653": 6038.8,
+    # The original freeze was mid-famine. This is the most two-sided famine-free
+    # moment (Gold 40%), ten seconds after berries respawn.
+    "c4HG3NDgD1Y/1581930/18849.664": 18883.204,
+}
 grouped = defaultdict(list)
 for key, stars in sqlite3.connect(base / "ratings.sqlite").execute(
     "SELECT candidate,stars FROM ratings WHERE stars>=4 ORDER BY candidate"
@@ -48,6 +53,10 @@ for key, stars in sqlite3.connect(base / "ratings.sqlite").execute(
     gid = int(gid)
     t = freeze_overrides.get(key, float(t))
     c = chapters[gid]
+    # The famine countdown banner would read backwards in the mirrored reel.
+    if any(a < t and t - 4 < b for a, b in c["famine_windows"]):
+        print(f"skipping {key}: clip overlaps a berry famine")
+        continue
     if any(w["first"] <= t < w["last"] for w in c["queen_windows"]):
         raise ValueError(
             f"{key}: possible queen blink. Review the footage and set a clear freeze override."
